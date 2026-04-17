@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}} - 文件浏览器</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+    <link rel="stylesheet" href="/static/css/auth.css?v=1">
+</head>
+<body>
+    <div class="auth-container">
+        <header class="auth-header">
+            <h1>登录</h1>
+            <p>请输入您的账号密码进行登录</p>
+        </header>
+
+        <form id="login-form" class="auth-form">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" name="username" placeholder="请输入用户名" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" name="password" placeholder="请输入密码" required>
+            </div>
+
+            <div class="form-group">
+                <label for="captcha">验证码</label>
+                <div class="captcha-container">
+                    <input type="text" id="captcha" name="captcha" class="captcha-input" placeholder="请输入验证码" required>
+                    <div id="captcha-image" class="captcha-image" title="点击刷新验证码">
+                        <img src="" alt="验证码">
+                    </div>
+                    <span class="captcha-refresh">🔄</span>
+                </div>
+            </div>
+
+            <div id="error-message" class="error-message"></div>
+
+            <button type="submit" class="btn btn-primary">登录</button>
+        </form>
+
+        <div class="auth-link">
+            <p>还没有账号？ <a href="/register">立即注册</a></p>
+        </div>
+    </div>
+
+    <script src="/static/js/auth.js?v=1"></script>
+</body>
+</html>
