@@ -27,26 +27,26 @@ import (
 
 // FileInfo 文件信息结构
 type FileInfo struct {
-	Name     string `json:"name"`
-	Path     string `json:"path"`
-	IsDir    bool   `json:"isDir"`
-	Size     int64  `json:"size,omitempty"`
-	ModTime  string `json:"modTime,omitempty"`
+	Name    string `json:"name"`
+	Path    string `json:"path"`
+	IsDir   bool   `json:"isDir"`
+	Size    int64  `json:"size,omitempty"`
+	ModTime string `json:"modTime,omitempty"`
 }
 
 // DirectoryResponse 目录响应结构
 type DirectoryResponse struct {
-	Path     string     `json:"path"`
-	Parent   string     `json:"parent"`
-	Files    []FileInfo `json:"files"`
-	Error    string     `json:"error,omitempty"`
+	Path   string     `json:"path"`
+	Parent string     `json:"parent"`
+	Files  []FileInfo `json:"files"`
+	Error  string     `json:"error,omitempty"`
 }
 
 // FileResponse 文件响应结构
 type FileResponse struct {
-	Path     string `json:"path"`
-	Content  string `json:"content"`
-	Error    string `json:"error,omitempty"`
+	Path    string `json:"path"`
+	Content string `json:"content"`
+	Error   string `json:"error,omitempty"`
 }
 
 // 认证相关数据结构
@@ -69,9 +69,9 @@ type Session struct {
 }
 
 var (
-	users      = UserStore{Users: make([]User, 0)}
-	sessions   = sync.Map{}
-	captchas   = sync.Map{}
+	users    = UserStore{Users: make([]User, 0)}
+	sessions = sync.Map{}
+	captchas = sync.Map{}
 )
 
 // 认证请求和响应结构
@@ -265,7 +265,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 
 	// 渲染主页模板
 	data := map[string]string{
-		"Title":   "文件浏览器",
+		"Title":    "文件浏览器",
 		"Username": username,
 	}
 	if err := templates.ExecuteTemplate(w, "index.html", data); err != nil {
@@ -395,16 +395,16 @@ func generateCaptcha() (string, string, error) {
 	for i, c := range codeStr {
 		// 随机颜色（易于阅读的颜色）
 		colors := []color.Color{
-			color.RGBA{R: 0, G: 0, B: 0, A: 255},       // 黑色
-			color.RGBA{R: 20, G: 20, B: 20, A: 255},    // 深灰
-			color.RGBA{R: 0, G: 51, B: 102, A: 255},    // 深蓝
-			color.RGBA{R: 0, G: 102, B: 51, A: 255},    // 深绿
-			color.RGBA{R: 102, G: 0, B: 0, A: 255},    // 深红
+			color.RGBA{R: 0, G: 0, B: 0, A: 255},    // 黑色
+			color.RGBA{R: 20, G: 20, B: 20, A: 255}, // 深灰
+			color.RGBA{R: 0, G: 51, B: 102, A: 255}, // 深蓝
+			color.RGBA{R: 0, G: 102, B: 51, A: 255}, // 深绿
+			color.RGBA{R: 102, G: 0, B: 0, A: 255},  // 深红
 		}
 
-		// 简单的位置变化
-		x := 50 + i*150 + mrand.Intn(50) - 25
-		y := 75 + mrand.Intn(100) - 50
+		// 调整位置，适应放大后的文字
+		x := 30 + i*100 + mrand.Intn(30) - 15
+		y := 20 + mrand.Intn(60) - 30
 
 		// 绘制大号文字
 		drawText(img, x, y, string(c), colors[mrand.Intn(len(colors))])
@@ -698,10 +698,17 @@ func drawText(img *image.RGBA, x, y int, text string, col color.Color) {
 		return
 	}
 
+	// 增大文字大小，每个像素点放大为3x3
+	scale := 3
 	for row, line := range pattern {
-		for col, ch := range line {
+		for charCol, ch := range line {
 			if ch == '#' {
-				img.Set(x+col, y+row*3, color.Black)
+				// 绘制放大的像素点
+				for i := 0; i < scale; i++ {
+					for j := 0; j < scale; j++ {
+						img.Set(x+charCol*scale+i, y+row*scale*2+j, col)
+					}
+				}
 			}
 		}
 	}
@@ -1104,6 +1111,7 @@ func main() {
 		log.Fatal("Server error:", err)
 	}
 }
+
 // 简单线条绘制
 func drawLine(img *image.RGBA, p1, p2 image.Point, col color.Color) {
 	dx := p2.X - p1.X
