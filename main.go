@@ -386,7 +386,7 @@ func generateCaptcha() (string, string, error) {
 	captchaID := generateSessionID()
 
 	// 创建验证码图片
-	img := image.NewRGBA(image.Rect(0, 0, 160, 50))
+	img := image.NewRGBA(image.Rect(0, 0, 800, 300))
 
 	// 白色背景
 	draw.Draw(img, img.Bounds(), &image.Uniform{color.White}, image.Point{}, draw.Src)
@@ -403,8 +403,8 @@ func generateCaptcha() (string, string, error) {
 		}
 
 		// 简单的位置变化
-		x := 15 + i*35 + mrand.Intn(10) - 5
-		y := 15 + mrand.Intn(10) - 5
+		x := 50 + i*150 + mrand.Intn(50) - 25
+		y := 75 + mrand.Intn(100) - 50
 
 		// 绘制大号文字
 		drawText(img, x, y, string(c), colors[mrand.Intn(len(colors))])
@@ -412,18 +412,18 @@ func generateCaptcha() (string, string, error) {
 
 	// 添加少量干扰线（不影响可读性）
 	for i := 0; i < 2; i++ {
-		x1 := mrand.Intn(160)
-		y1 := mrand.Intn(50)
-		x2 := mrand.Intn(160)
-		y2 := mrand.Intn(50)
+		x1 := mrand.Intn(800)
+		y1 := mrand.Intn(300)
+		x2 := mrand.Intn(800)
+		y2 := mrand.Intn(300)
 		drawLine(img, image.Point{x1, y1}, image.Point{x2, y2},
 			color.RGBA{R: 200, G: 200, B: 200, A: 100})
 	}
 
 	// 添加噪点（少量）
 	for i := 0; i < 30; i++ {
-		x := mrand.Intn(160)
-		y := mrand.Intn(50)
+		x := mrand.Intn(800)
+		y := mrand.Intn(300)
 		img.Set(x, y, color.RGBA{R: 220, G: 220, B: 220, A: 255})
 	}
 
@@ -1096,9 +1096,9 @@ func main() {
 	http.HandleFunc("/hsk/get_info", getInfoHandler)
 
 	port := ":8080"
-	fmt.Printf("Server starting on port %s...\n", port)
-	fmt.Printf("Access http://localhost%s to browse files\n", port)
-	fmt.Printf("Access http://localhost%s/hsk/get_info to get the response\n", port)
+	fmt.Printf("Server starting on port %s...n", port)
+	fmt.Printf("Access http://localhost%s to browse filesn", port)
+	fmt.Printf("Access http://localhost%s/hsk/get_info to get the responsen", port)
 
 	if err := http.ListenAndServe(port, nil); err != nil {
 		log.Fatal("Server error:", err)
