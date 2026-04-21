@@ -402,9 +402,9 @@ func generateCaptcha() (string, string, error) {
 			color.RGBA{R: 102, G: 0, B: 0, A: 255},  // 深红
 		}
 
-		// 调整位置，适应放大后的文字
-		x := 30 + i*100 + mrand.Intn(30) - 15
-		y := 20 + mrand.Intn(60) - 30
+		// 进一步调整位置，适应8x8缩放的更大字体
+		x := 10 + i*150 + mrand.Intn(10) - 5
+		y := 5 + mrand.Intn(20) - 10
 
 		// 绘制大号文字
 		drawText(img, x, y, string(c), colors[mrand.Intn(len(colors))])
@@ -698,8 +698,8 @@ func drawText(img *image.RGBA, x, y int, text string, col color.Color) {
 		return
 	}
 
-	// 增大文字大小，每个像素点放大为3x3
-	scale := 3
+	// 进一步增大文字大小，每个像素点放大为8x8
+	scale := 8
 	for row, line := range pattern {
 		for charCol, ch := range line {
 			if ch == '#' {
