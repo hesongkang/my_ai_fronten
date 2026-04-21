@@ -1102,7 +1102,7 @@ func main() {
 	// 原有的API（保持不变）
 	http.HandleFunc("/hsk/get_info", getInfoHandler)
 
-	port := ":8080"
+	port := ":8081"
 	fmt.Printf("Server starting on port %s...n", port)
 	fmt.Printf("Access http://localhost%s to browse filesn", port)
 	fmt.Printf("Access http://localhost%s/hsk/get_info to get the responsen", port)

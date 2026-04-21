@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadFiles('.');
 
     // 为现有的"当前目录"链接绑定事件
-    const currentDirLink = quickNavList.querySelector('a[data-path="."]);
+    const currentDirLink = quickNavList.querySelector('a[data-path="."]');
     if (currentDirLink) {
         currentDirLink.addEventListener('click', (e) => {
             e.preventDefault();
@@ -103,11 +103,12 @@ async function loadFiles(path) {
     showLoading();
 
     try {
-        const response = await fetch(`/api/files?path=${encodeURIComponent(path)}`);
+        const response = await fetch(`/api/files?path=${encodeURIComponent(path)}`, {
+            credentials: 'include'
+        });
 
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-        }
+        console.log('Response status:', response.status);
+        console.log('Response ok:', response.ok);
 
         const data = await response.json();
         console.log('API Response:', data);
@@ -314,7 +315,9 @@ async function previewFile(path) {
     previewTitle.textContent = path;
 
     try {
-        const response = await fetch(`/api/file?path=${encodeURIComponent(path)}`);
+        const response = await fetch(`/api/file?path=${encodeURIComponent(path)}`, {
+            credentials: 'include'
+        });
         const data = await response.json();
 
         if (data.error) {
