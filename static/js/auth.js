@@ -7,7 +7,7 @@ let currentCaptcha = null;
 const loginForm = document.getElementById('login-form');
 const registerForm = document.getElementById('register-form');
 const captchaImage = document.getElementById('captcha-image');
-const captchaRefresh = document.getElementById('captcha-refresh');
+const captchaRefresh = document.querySelector('.captcha-refresh');
 const errorMessage = document.getElementById('error-message');
 
 // 初始化认证页面
@@ -20,6 +20,15 @@ function initAuth() {
     }
     if (captchaImage) {
         loadCaptcha();
+    }
+    if (captchaRefresh) {
+        captchaRefresh.addEventListener('click', (e) => {
+            e.preventDefault();
+            refreshCaptcha();
+        });
+    }
+    if (captchaImage) {
+        captchaImage.addEventListener('click', refreshCaptcha);
     }
 }
 
@@ -304,18 +313,6 @@ async function checkAuthStatus() {
         // 如果出错，也重定向到登录页
         window.location.href = '/login';
     }
-}
-
-// 绑定事件
-if (captchaImage) {
-    captchaImage.addEventListener('click', refreshCaptcha);
-}
-
-if (captchaRefresh) {
-    captchaRefresh.addEventListener('click', (e) => {
-        e.preventDefault();
-        refreshCaptcha();
-    });
 }
 
 // 页面加载完成后初始化
