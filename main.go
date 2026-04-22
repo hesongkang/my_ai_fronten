@@ -432,10 +432,10 @@ func generateCaptcha() (string, string, error) {
 	png.Encode(&buf, img)
 	base64Img := "data:image/png;base64," + base64.StdEncoding.EncodeToString(buf.Bytes())
 
-	// 存储验证码，5分钟后过期
+	// 存储验证码，15分钟后过期
 	captchas.Store(captchaID, &Captcha{
 		Code:      codeStr,
-		ExpiresAt: time.Now().Add(5 * time.Minute),
+		ExpiresAt: time.Now().Add(15 * time.Minute),
 	})
 
 	return captchaID, base64Img, nil
@@ -731,7 +731,8 @@ func verifyCaptcha(captchaID, captcha string) bool {
 		return false
 	}
 
-	if c.Code != captcha {
+	// 忽略大小写进行验证
+	if strings.ToUpper(c.Code) != strings.ToUpper(captcha) {
 		return false
 	}
 
@@ -1072,6 +1073,9 @@ func renderAuthStatusResponse(w http.ResponseWriter, loggedIn bool, username str
 }
 
 func main() {
+	// 初始化随机数种子
+	mrand.Seed(time.Now().UnixNano())
+
 	// 加载用户数据
 	if err := loadUsers(); err != nil {
 		log.Fatal("Failed to load users:", err)
